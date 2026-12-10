@@ -13,114 +13,148 @@ export const SoundContext = createContext<SoundContextValue>({
   toggle: () => undefined,
 });
 
+const AUDIO_SRC = '/jungle-ambiencemp3.mp3';
 const STORAGE_KEY = 'rs-sound';
 const TARGET_VOLUME = 0.35;
 
 export function SoundProvider({ children }: { children: ReactNode }) {
   const [isOn, setIsOn] = useState(false);
   const [isAvailable, setIsAvailable] = useState(true);
+
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const fadeRef = useRef<number | null>(null);
+  const fadeTimerRef = useRef<number | null>(null);
+  const activeRef = useRef(false);
 
-  const getAudio = () => {
-    if (!audioRef.current) {
-      const a = new Audio('/jungle-ambiencemp3.mp3');
-      a.loop = true;
-      a.preload = 'none';
-      audioRef.current = a;
-      a.addEventListener('error', () => {
-        setIsAvailable(false);
-        setIsOn(false);
-      });
+  const stopFade = useCallback(() => {
+    if (fadeTimerRef.current !== null) {
+      window.clearInterval(fadeTimerRef.current);
+      fadeTimerRef.current = null;
     }
-    return audioRef.current;
-  };
-
-  const clearFade = () => {
-    if (fadeRef.current !== null) {
-      window.clearInterval(fadeRef.current);
-      fadeRef.current = null;
-    }
-  };
-
-  const fade = useCallback((from: number, to: number, ms: number, done: () => void) => {
-    clearFade();
-    const a = audioRef.current;
-    if (!a) return;
-    const start = performance.now();
-    const step = () => {
-      if (!audioRef.current) return;
-      const t = Math.min(1, (performance.now() - start) / ms);
-      audioRef.current.volume = Math.max(0, Math.min(1, from + (to - from) * t));
-      if (t >= 1) {
-        clearFade();
-        done();
-        return;
-      }
-      fadeRef.current = window.requestAnimationFrame(step);
-    };
-    fadeRef.current = window.requestAnimationFrame(step);
   }, []);
 
-  const turnOff = useCallback(() => {
-    const a = audioRef.current;
-    if (!a) return;
-    fade(a.volume, 0, 500, () => a.pause());
-    setIsOn(false);
-  }, [fade]);
-
-  const toggle = useCallback(() => {
-    if (!isAvailable) return;
-    try {
-      if (isOn) {
-        turnOff();
-        window.localStorage.setItem(STORAGE_KEY, 'off');
+  const rampVolume = useCallback(
+    (audio: HTMLAudioElement, target: number, durationMs: number, onDone?: () => void) => {
+      stopFade();
+      const startVol = audio.volume;
+      const diff = target - startVol;
+      if (durationMs <= 0 || Math.abs(diff) < 0.005) {
+        audio.volume = Math.max(0, Math.min(1, target));
+        onDone?.();
         return;
       }
-      const a = getAudio();
-      a.volume = 0;
-      const p = a.play();
-      if (p) {
-        p.then(() => {
-          setIsOn(true);
-          fade(0, TARGET_VOLUME, 1600, () => undefined);
-        }).catch(() => {
-          setIsOn(false);
-          setIsAvailable(false);
-          window.setTimeout(() => setIsAvailable(true), 3000);
-        });
-      }
-      window.localStorage.setItem(STORAGE_KEY, 'on');
-    } catch {
+
+      const steps = 12;
+      const intervalMs = Math.max(20, Math.round(durationMs / steps));
+      let currentStep = 0;
+
+      fadeTimerRef.current = window.setInterval(() => {
+        currentStep += 1;
+        const nextVol = startVol + diff * (currentStep / steps);
+        audio.volume = Math.max(0, Math.min(1, nextVol));
+
+        if (currentStep >= steps) {
+          stopFade();
+          audio.volume = Math.max(0, Math.min(1, target));
+          onDone?.();
+        }
+      }, intervalMs);
+    },
+    [stopFade],
+  );
+
+  const ensureAudio = useCallback(() => {
+    if (audioRef.current) return audioRef.current;
+
+    const audio = new Audio(AUDIO_SRC);
+    audio.loop = true;
+    audio.preload = 'auto';
+    audio.volume = 0;
+
+    audio.addEventListener('error', () => {
+      activeRef.current = false;
+      stopFade();
       setIsOn(false);
       setIsAvailable(false);
-      window.setTimeout(() => setIsAvailable(true), 3000);
-    }
-  }, [fade, isAvailable, isOn, turnOff]);
+    });
+
+    audio.addEventListener('canplaythrough', () => {
+      setIsAvailable(true);
+    });
+
+    audioRef.current = audio;
+    return audio;
+  }, [stopFade]);
 
   useEffect(() => {
-    const onVisibility = () => {
-      const a = audioRef.current;
-      if (!a) return;
-      if (document.hidden) {
-        a.pause();
-      } else if (isOn) {
-        a.volume = TARGET_VOLUME;
-        a.play().catch(() => setIsOn(false));
+    ensureAudio();
+
+    return () => {
+      activeRef.current = false;
+      stopFade();
+      const audio = audioRef.current;
+      if (audio) {
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
       }
     };
-    document.addEventListener('visibilitychange', onVisibility);
-    return () => document.removeEventListener('visibilitychange', onVisibility);
-  }, [isOn]);
+  }, [ensureAudio, stopFade]);
 
-  useEffect(() => {
-    return () => {
-      clearFade();
-      audioRef.current?.pause();
-    };
-  }, []);
+  const toggle = useCallback(() => {
+    const audio = ensureAudio();
 
-  const value = useMemo(() => ({ isOn, isAvailable, toggle }), [isOn, isAvailable, toggle]);
+    if (activeRef.current) {
+      activeRef.current = false;
+      setIsOn(false);
+      try {
+        window.localStorage.setItem(STORAGE_KEY, 'off');
+      } catch {
+        // ignore storage restrictions
+      }
+
+      rampVolume(audio, 0, 300, () => {
+        if (!activeRef.current) {
+          audio.pause();
+        }
+      });
+      return;
+    }
+
+    activeRef.current = true;
+    setIsAvailable(true);
+    audio.volume = 0;
+
+    audio
+      .play()
+      .then(() => {
+        if (!activeRef.current) {
+          audio.pause();
+          return;
+        }
+        setIsOn(true);
+        try {
+          window.localStorage.setItem(STORAGE_KEY, 'on');
+        } catch {
+          // ignore storage restrictions
+        }
+        rampVolume(audio, TARGET_VOLUME, 400);
+      })
+      .catch(() => {
+        activeRef.current = false;
+        setIsOn(false);
+        setIsAvailable(false);
+        window.setTimeout(() => setIsAvailable(true), 2500);
+      });
+  }, [ensureAudio, rampVolume]);
+
+  const value = useMemo(
+    () => ({
+      isOn,
+      isAvailable,
+      toggle,
+    }),
+    [isOn, isAvailable, toggle],
+  );
 
   return <SoundContext.Provider value={value}>{children}</SoundContext.Provider>;
 }
