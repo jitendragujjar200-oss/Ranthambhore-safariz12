@@ -24,7 +24,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 
   const getAudio = () => {
     if (!audioRef.current) {
-      const a = new Audio('/jungle-ambience.mp3');
+      const a = new Audio('/jungle-ambiencemp3.mp3');
       a.loop = true;
       a.preload = 'none';
       audioRef.current = a;
