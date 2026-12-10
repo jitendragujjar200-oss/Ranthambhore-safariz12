@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import Logo from './Logo';
 import SoundToggle from './SoundToggle';
 import WhatsAppIcon from './WhatsAppIcon';
 import { EASE } from './Reveal';
@@ -86,7 +85,7 @@ function HeroVideo() {
         loop
         playsInline
         preload="metadata"
-        poster="/hero-poster.jpg"
+        poster="/hero-tiger.jpg.jpg"
         disablePictureInPicture
         aria-hidden="true"
         initial={{ opacity: 0 }}
