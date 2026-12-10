@@ -147,16 +147,10 @@ export default function Hero() {
         style={enableParallax ? { y: contentY, opacity: contentOpacity, willChange: 'transform' } : undefined}
         className="relative z-10 w-full max-w-4xl px-5 sm:px-8 lg:px-12 pb-40"
       >
-        <motion.div
-          initial={{ opacity: 0, filter: 'blur(8px)', y: 16 }}
-          animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-          transition={{ duration: 1, ease: EASE, delay: 0.2 }}
-        >
-          <Logo className="h-20 sm:h-24 md:h-28" />
-        </motion.div>
+       
 
         <motion.p
-          className="eyebrow mt-8"
+          className="eyebrow mt-0"
           initial="hidden"
           animate="visible"
           variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.15, delayChildren: 0.4 } } }}
