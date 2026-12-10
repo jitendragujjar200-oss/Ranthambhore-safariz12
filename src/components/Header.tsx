@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import Logo from './Logo';
-import SoundToggle from './SoundToggle';
 import WhatsAppIcon from './WhatsAppIcon';
 import { EASE } from './Reveal';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
@@ -75,10 +74,7 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
-            <div className="hidden md:block">
-              <SoundToggle />
-            </div>
+        
             <a
               href={buildWhatsAppLink()}
               target="_blank"
