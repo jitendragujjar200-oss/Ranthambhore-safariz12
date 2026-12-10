@@ -86,14 +86,14 @@ export default function Footer() {
 
         <div className="mt-14 border-t border-line pt-8">
           <p className="text-xs leading-relaxed text-stone/80">
-            Ranthambore Safariz is an independent travel assistance service. We are not the Forest Department, the
+            Ranthambhore Safariz is an independent travel assistance service. We are not the Forest Department, the
             Government of Rajasthan or the official authority of Ranthambore National Park. Zone allotment, permits,
             timings and rules are governed by the Forest Department and may change without notice. Zones 1–5 are our
             priority focus but are not guaranteed. Pricing, quotes and live seat availability are shared exclusively
             on WhatsApp.
           </p>
           <p className="mt-4 text-xs text-stone/80">
-            &copy; {new Date().getFullYear()} Ranthambore Safariz. All rights reserved.
+            &copy; {new Date().getFullYear()} Ranthambhore Safariz. All rights reserved.
           </p>
         </div>
       </div>
