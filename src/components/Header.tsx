@@ -74,7 +74,7 @@ export default function Header() {
             ))}
           </nav>
 
-        
+          <div className="flex items-center gap-3">
             <a
               href={buildWhatsAppLink()}
               target="_blank"
@@ -141,7 +141,6 @@ export default function Header() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: EASE, delay: 0.5 }}
             >
-              <SoundToggle size="lg" />
               <a
                 href={buildWhatsAppLink()}
                 target="_blank"
