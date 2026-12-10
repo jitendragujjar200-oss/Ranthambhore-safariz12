@@ -145,12 +145,12 @@ export default function Hero() {
 
       <motion.div
         style={enableParallax ? { y: contentY, opacity: contentOpacity, willChange: 'transform' } : undefined}
-        className="relative z-10 w-full max-w-4xl px-5 sm:px-8 lg:px-12 pb-40"
+        className="relative z-10 w-full max-w-4xl px-5 sm:px-8 lg:px-12 pt-28 sm:pt-32 pb-40"
       >
        
 
         <motion.p
-          className="eyebrow mt-0"
+          className="eyebrow mt-4"
           initial="hidden"
           animate="visible"
           variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.15, delayChildren: 0.4 } } }}
