@@ -13,7 +13,7 @@ export const SoundContext = createContext<SoundContextValue>({
   toggle: () => undefined,
 });
 
-const AUDIO_SRC = '/jungle-ambiencemp3.mp3';
+const AUDIO_SRC = '/jungle-ambiencemp3.mp3.mp3';
 const STORAGE_KEY = 'rs-sound';
 const TARGET_VOLUME = 0.35;
 
@@ -67,7 +67,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 
     const audio = new Audio(AUDIO_SRC);
     audio.loop = true;
-    audio.preload = 'auto';
+    audio.preload = 'metadata';
     audio.volume = 0;
 
     audio.addEventListener('error', () => {
