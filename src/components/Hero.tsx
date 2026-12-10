@@ -60,7 +60,7 @@ function HeroVideo() {
   if (skipMedia) {
     return !posterFailed ? (
       <img
-        src="/hero-poster.jpg"
+        src="/hero-tiger.jpg.jpg"
         alt=""
         className="absolute inset-0 h-full w-full object-cover"
         onError={() => setPosterFailed(true)}
@@ -72,7 +72,7 @@ function HeroVideo() {
     <>
       {!posterFailed && (
         <img
-          src="/hero-poster.jpg"
+          src="/hero-tiger.jpg.jpg"
           alt=""
           fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover"
