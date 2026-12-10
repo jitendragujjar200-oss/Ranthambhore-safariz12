@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --line: rgba(201, 168, 106, 0.16);
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background: #080a09;
+  color: #f5f2eb;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(201, 168, 106, 0.85);
+  color: #080a09;
+}
+
+/* Thin custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b100e;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 106, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 168, 106, 0.55);
+}
+
+:focus-visible {
+  outline: 2px solid #c9a86a;
+  outline-offset: 2px;
+}
+
+section {
+  scroll-margin-top: 96px;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px;
+  color-scheme: dark;
+}
+
+@layer components {
+  .gold-text {
+    background: linear-gradient(120deg, #c9a86a, #d6b678, #c9a86a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    font-size: 0.75rem;
+    color: #c9a86a;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: #c9a86a;
+  }
+
+  .section-h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 2.5rem;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  @media (min-width: 640px) {
+    .section-h2 {
+      font-size: 3rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .section-h2 {
+      font-size: 3.75rem;
+    }
+  }
+
+  .card-luxe {
+    background: linear-gradient(to bottom, #101714, #0b100e);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+  }
+
+  .btn-gold {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+    color: #080a09;
+    background: linear-gradient(120deg, #c9a86a, #d6b678, #c9a86a);
+    box-shadow: 0 10px 30px -12px rgba(201, 168, 106, 0.45);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  }
+  .btn-gold::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-120%) skewX(-20deg);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.35),
+      transparent
+    );
+    transition: transform 0.7s ease;
+    pointer-events: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-gold:hover {
+      box-shadow: 0 14px 38px -12px rgba(201, 168, 106, 0.6);
+    }
+    .btn-gold:hover::after {
+      transform: translateX(120%) skewX(-20deg);
+    }
+  }
+  .btn-gold:active {
+    transform: scale(0.98);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.75rem;
+    border-radius: 999px;
+    font-weight: 500;
+    color: #f5f2eb;
+    border: 1px solid rgba(201, 168, 106, 0.4);
+    background: transparent;
+    transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-ghost:hover {
+      background: rgba(201, 168, 106, 0.1);
+      border-color: #c9a86a;
+    }
+  }
+  .btn-ghost:active {
+    transform: scale(0.98);
+  }
+
+  .zone-numeral {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201, 168, 106, 0.35);
+    transition: -webkit-text-stroke-color 0.5s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
