@@ -94,6 +94,26 @@ export default function Story() {
                 ))}
               </div>
             </Reveal>
+            <Reveal delay={0.18}>
+              <div className="card-luxe mt-6 border-gold/25 p-6">
+                <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-gold">
+                  Curated Locally in Sawai Madhopur
+                </p>
+                <p className="mt-2.5 text-sm leading-relaxed text-stone">
+                  “Every safari is planned personally with local zone insight, clear documentation and direct support
+                  from permit to park gate.”
+                </p>
+                <div className="mt-4 flex items-center gap-3 border-t border-line pt-4">
+                  <span className="h-px w-6 bg-gold/60" aria-hidden="true" />
+                  <div>
+                    <p className="font-display text-xl font-medium text-ivory">Jeet Singh Gurjar</p>
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-stone">
+                      Founder, Ranthambore Safariz
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
           </div>
 
           <div className="space-y-12">
