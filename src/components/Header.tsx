@@ -57,7 +57,7 @@ export default function Header() {
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-12">
-          <a href="#top" className="flex items-center" aria-label="Ranthambore Safariz — home">
+          <a href="#top" className="flex items-center" aria-label="Ranthambhore Safariz — home">
             <Logo />
           </a>
 
